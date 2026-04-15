@@ -1,0 +1,11 @@
+.next
+node_modules
+.pnpm-store
+.serena
+.env
+.env.local
+.env.production.local
+tsconfig.tsbuildinfo
+dist
+coverage
+*.log

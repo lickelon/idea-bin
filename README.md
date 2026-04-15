@@ -1,0 +1,27 @@
+# 아이디어 쓰레기통
+
+익명으로 버린 아이디어를 공개 피드에 쌓고, 다른 사람이 좋아요, 주워가기, 댓글로 반응할 수 있는 작은 웹 서비스입니다.
+
+## 실행
+
+1. `cp .env.example .env.local`
+2. `docker compose up -d`
+3. `pnpm install`
+4. `pnpm db:push`
+5. `pnpm dev`
+
+## 포함 기능
+
+- 익명 또는 선택 닉네임으로 아이디어 작성
+- 최신순 피드와 키워드 검색
+- 좋아요, 주워가기, 댓글
+- 같은 브라우저 기준 15분 이내 수정/삭제
+- 운영자는 DB에서 `hidden_at` 값으로 숨김 처리
+
+## 주요 명령어
+
+- `pnpm dev`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm db:push`
+- `pnpm db:studio`
