@@ -6,10 +6,10 @@ const COOKIE_NAME = 'idea-bin-client';
 
 const COOKIE_OPTIONS = {
   httpOnly: true,
-  sameSite: 'lax' as const,
+  sameSite: 'strict' as const,
   secure: process.env.NODE_ENV === 'production',
   path: '/',
-  maxAge: 60 * 60 * 24 * 365,
+  maxAge: 60 * 60 * 24 * 90,
 };
 
 export function hashClientToken(token: string) {

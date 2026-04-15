@@ -13,6 +13,10 @@ export function fail(message: string, status = 400) {
   );
 }
 
+function reportServerError(error: unknown) {
+  console.error('[idea-bin]', error);
+}
+
 export function getErrorMessage(error: unknown) {
   if (error instanceof ZodError) {
     return error.issues[0]?.message ?? '입력값이 올바르지 않습니다.';
@@ -22,11 +26,9 @@ export function getErrorMessage(error: unknown) {
     return '요청 형식이 올바르지 않습니다.';
   }
 
-  if (error instanceof Error) {
-    return error.message;
-  }
+  reportServerError(error);
 
-  return '알 수 없는 오류가 발생했습니다.';
+  return '요청을 처리하지 못했습니다.';
 }
 
 export function getErrorStatus(error: unknown) {
@@ -36,4 +38,3 @@ export function getErrorStatus(error: unknown) {
 
   return 500;
 }
-
