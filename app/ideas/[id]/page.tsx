@@ -1,12 +1,77 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import IdeaDetailClient from '@/src/components/idea-detail-client';
 import { readClientTokenHash } from '@/src/lib/client-token';
 import { getErrorMessage } from '@/src/lib/http';
-import { getIdeaDetail } from '@/src/lib/idea-service';
+import { getIdeaDetail, getIdeaMetadata } from '@/src/lib/idea-service';
+import { getDefaultDescription, getIdeaDescription } from '@/src/lib/site-metadata';
 import type { IdeaDetail } from '@/src/lib/types';
 import { ideaIdParamSchema } from '@/src/lib/validation';
 
 export const dynamic = 'force-dynamic';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const parsedParams = ideaIdParamSchema.safeParse(await params);
+
+  if (!parsedParams.success) {
+    return {
+      title: '아이디어',
+      description: getDefaultDescription(),
+    };
+  }
+
+  const { id } = parsedParams.data;
+
+  try {
+    const idea = await getIdeaMetadata(id);
+
+    if (!idea) {
+      return {
+        title: '아이디어',
+        description: getDefaultDescription(),
+      };
+    }
+
+    const description = getIdeaDescription(idea);
+
+    return {
+      title: idea.title,
+      description,
+      alternates: {
+        canonical: `/ideas/${id}`,
+      },
+      openGraph: {
+        title: idea.title,
+        description,
+        type: 'article',
+        url: `/ideas/${id}`,
+        images: [
+          {
+            url: '/opengraph-image',
+            width: 1200,
+            height: 630,
+            alt: 'Idea Bin',
+          },
+        ],
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title: idea.title,
+        description,
+        images: ['/opengraph-image'],
+      },
+    };
+  } catch {
+    return {
+      title: '아이디어',
+      description: getDefaultDescription(),
+    };
+  }
+}
 
 export default async function IdeaDetailPage({
   params,

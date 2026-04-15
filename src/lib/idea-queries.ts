@@ -17,6 +17,24 @@ export async function findIdeaRow(id: string) {
   return row ?? null;
 }
 
+export async function getIdeaMetadata(id: string) {
+  await ensureDatabase();
+
+  const db = getDatabase();
+  const [row] = await db
+    .select({
+      title: ideas.title,
+      summary: ideas.summary,
+      details: ideas.details,
+      discardReason: ideas.discardReason,
+    })
+    .from(ideas)
+    .where(and(eq(ideas.id, id), isNull(ideas.hiddenAt)))
+    .limit(1);
+
+  return row ?? null;
+}
+
 export async function listIdeas(query: string, viewerHash: string | null) {
   await ensureDatabase();
 
