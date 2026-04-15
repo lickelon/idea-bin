@@ -1,0 +1,236 @@
+.detail-layout,
+.detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.detail-grid {
+  margin-top: 0.65rem;
+}
+
+.detail-shell {
+  display: grid;
+  gap: 0.7rem;
+  width: min(820px, 100%);
+  margin: 0 auto;
+}
+
+.detail-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0;
+  padding: 0;
+}
+
+.detail-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  min-height: 2.5rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  font-weight: 700;
+}
+
+.detail-top-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.detail-panel,
+.comments-panel {
+  height: fit-content;
+}
+
+.detail-head {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.detail-head h1 {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+}
+
+.detail-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.detail-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2rem;
+  padding: 0 0.8rem;
+  border-radius: 999px;
+  background: var(--panel-soft);
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.detail-chip.muted {
+  color: var(--muted);
+}
+
+.detail-chip-button {
+  border: 1px solid var(--line);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.detail-chip-button:hover:not(:disabled) {
+  border-color: rgba(37, 99, 235, 0.22);
+  transform: translateY(-1px);
+}
+
+.detail-chip-button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.detail-chip-button.active {
+  background: var(--accent-soft);
+  border-color: rgba(37, 99, 235, 0.24);
+  color: var(--accent);
+}
+
+.detail-chip-icon {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex: none;
+  stroke-width: 2px;
+}
+
+.detail-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.9rem 1rem;
+}
+
+.detail-title-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-left: auto;
+}
+
+.detail-title-actions .secondary-button,
+.detail-title-actions .danger-button {
+  min-height: 2.4rem;
+  padding: 0 0.9rem;
+}
+
+.detail-owner-meta {
+  margin: -0.1rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.detail-summary {
+  max-width: 58ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
+.detail-story-grid {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.detail-section-card {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--panel-soft);
+}
+
+.detail-section-label {
+  display: inline-flex;
+  margin-bottom: 0.55rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.detail-section-card p {
+  margin: 0;
+  color: var(--text);
+  line-height: 1.75;
+  white-space: pre-wrap;
+}
+
+.detail-empty.minimal {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.detail-empty.minimal p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.comment-compose {
+  margin-bottom: 1rem;
+}
+
+.comments-panel .panel-head {
+  margin-bottom: 1.25rem;
+}
+
+.comments-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 0.45rem;
+}
+
+.comments-count {
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.comment-card .card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.comment-card p {
+  margin: 0.45rem 0 0;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 640px) {
+  .detail-topbar,
+  .detail-title-row,
+  .detail-title-actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
