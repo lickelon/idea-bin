@@ -25,7 +25,6 @@ const bootstrapStatements = [
       pickup_count integer NOT NULL DEFAULT 0,
       comment_count integer NOT NULL DEFAULT 0,
       view_count integer NOT NULL DEFAULT 0,
-      report_count integer NOT NULL DEFAULT 0,
       owner_token_hash text NOT NULL,
       editable_until timestamptz NOT NULL,
       hidden_at timestamptz,
@@ -55,16 +54,6 @@ const bootstrapStatements = [
     );
   `),
   sql.raw(`
-    CREATE TABLE IF NOT EXISTS reports (
-      id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-      idea_id uuid NOT NULL REFERENCES ideas(id) ON DELETE CASCADE,
-      reason text NOT NULL,
-      client_token_hash text NOT NULL,
-      created_at timestamptz NOT NULL DEFAULT now(),
-      CONSTRAINT reports_idea_client_unique UNIQUE (idea_id, client_token_hash)
-    );
-  `),
-  sql.raw(`
     ALTER TABLE ideas
     ALTER COLUMN summary DROP NOT NULL,
     ALTER COLUMN details DROP NOT NULL,
@@ -85,9 +74,6 @@ const bootstrapStatements = [
   `),
   sql.raw(`
     CREATE INDEX IF NOT EXISTS comments_idea_created_at_idx ON comments (idea_id, created_at);
-  `),
-  sql.raw(`
-    CREATE INDEX IF NOT EXISTS reports_idea_idx ON reports (idea_id);
   `),
 ];
 

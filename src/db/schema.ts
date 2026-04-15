@@ -26,7 +26,6 @@ export const ideas = pgTable(
     pickupCount: integer('pickup_count').notNull().default(0),
     commentCount: integer('comment_count').notNull().default(0),
     viewCount: integer('view_count').notNull().default(0),
-    reportCount: integer('report_count').notNull().default(0),
     ownerTokenHash: text('owner_token_hash').notNull(),
     editableUntil: timestamp('editable_until', {
       withTimezone: true,
@@ -96,28 +95,5 @@ export const comments = pgTable(
   },
   (table) => [
     index('comments_idea_created_at_idx').on(table.ideaId, table.createdAt),
-  ],
-);
-
-export const reports = pgTable(
-  'reports',
-  {
-    id: uuid('id').defaultRandom().primaryKey(),
-    ideaId: uuid('idea_id').notNull().references(() => ideas.id, {
-      onDelete: 'cascade',
-    }),
-    reason: text('reason').notNull(),
-    clientTokenHash: text('client_token_hash').notNull(),
-    createdAt: timestamp('created_at', {
-      withTimezone: true,
-      mode: 'date',
-    }).notNull().defaultNow(),
-  },
-  (table) => [
-    uniqueIndex('reports_idea_client_unique').on(
-      table.ideaId,
-      table.clientTokenHash,
-    ),
-    index('reports_idea_idx').on(table.ideaId),
   ],
 );
