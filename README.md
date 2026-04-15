@@ -10,6 +10,24 @@
 4. `pnpm db:push`
 5. `pnpm dev`
 
+## just 사용
+
+macOS에서는 `brew install just`로 설치할 수 있습니다.
+
+- 초기 환경 파일 생성: `just init-env`
+- 개발 환경 1회 준비: `just dev-setup`
+- 개발 서버 실행: `just dev`
+- 개발 DB만 실행: `just dev-db-up`
+- DB 스키마 반영: `just db-push`
+- DB Studio 실행: `just db-studio`
+- 운영 환경 빌드: `just prod-build`
+- 운영 환경 실행: `just prod-up`
+- 운영 환경 종료: `just prod-down`
+- 운영 로그 확인: `just prod-logs`
+- 검증: `just check`
+
+`just dev`와 `just dev-setup`은 `db:push`를 자동 실행하지 않습니다. 파괴적 변경 확인 프롬프트가 있을 수 있어서, 스키마 반영은 `just db-push`를 명시적으로 실행하도록 분리했습니다.
+
 ## 포함 기능
 
 - 익명 또는 선택 닉네임으로 아이디어 작성
