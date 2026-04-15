@@ -2,6 +2,7 @@
 node_modules
 .pnpm-store
 .serena
+.claude
 .env
 .env.local
 .env.production.local
