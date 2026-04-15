@@ -18,6 +18,21 @@
 - 같은 브라우저 기준 15분 이내 수정/삭제
 - 운영자는 DB에서 `hidden_at` 값으로 숨김 처리
 
+## 운영 환경 배포 (Nginx)
+
+Nginx를 리버스 프록시로 사용할 때, 클라이언트가 `X-Forwarded-For` 헤더를 위조해 rate limit을 우회하지 못하도록 반드시 아래 설정을 추가해야 합니다.
+
+```nginx
+location / {
+    proxy_pass http://localhost:3000;
+    proxy_set_header X-Real-IP       $remote_addr;
+    proxy_set_header X-Forwarded-For $remote_addr;
+    proxy_set_header Host            $host;
+}
+```
+
+`$remote_addr`로 덮어쓰면 클라이언트가 보낸 헤더가 앱에 전달되지 않습니다.
+
 ## 주요 명령어
 
 - `pnpm dev`

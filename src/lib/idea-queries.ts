@@ -1,6 +1,5 @@
 import { and, asc, desc, eq, ilike, isNull, or, sql } from 'drizzle-orm';
 import { getDatabase } from '@/src/db/client';
-import { ensureDatabase } from '@/src/db/setup';
 import { comments, ideas } from '@/src/db/schema';
 import { getViewerReactionMap } from '@/src/lib/idea-reactions';
 import {
@@ -18,8 +17,6 @@ export async function findIdeaRow(id: string) {
 }
 
 export async function getIdeaMetadata(id: string) {
-  await ensureDatabase();
-
   const db = getDatabase();
   const [row] = await db
     .select({
@@ -36,8 +33,6 @@ export async function getIdeaMetadata(id: string) {
 }
 
 export async function listIdeas(query: string, viewerHash: string | null) {
-  await ensureDatabase();
-
   const db = getDatabase();
   const normalizedQuery = query.trim();
   const filters = [isNull(ideas.hiddenAt)];
@@ -77,8 +72,6 @@ export async function listIdeas(query: string, viewerHash: string | null) {
 }
 
 export async function getIdeaDetail(id: string, viewerHash: string | null) {
-  await ensureDatabase();
-
   const db = getDatabase();
   const [row] = await db
     .select()
@@ -108,8 +101,6 @@ export async function getIdeaDetail(id: string, viewerHash: string | null) {
 }
 
 export async function incrementIdeaView(id: string) {
-  await ensureDatabase();
-
   const db = getDatabase();
   const [updated] = await db
     .update(ideas)

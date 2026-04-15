@@ -1,7 +1,6 @@
 import { and, eq, isNull, sql } from 'drizzle-orm';
 import type { z } from 'zod';
 import { getDatabase } from '@/src/db/client';
-import { ensureDatabase } from '@/src/db/setup';
 import { comments, ideas } from '@/src/db/schema';
 import { IDEA_EDIT_WINDOW_MS } from '@/src/lib/idea-constants';
 import { getIdeaDetail, findIdeaRow } from '@/src/lib/idea-queries';
@@ -17,8 +16,6 @@ type IdeaInput = z.infer<typeof ideaPayloadSchema>;
 type CommentInput = z.infer<typeof commentPayloadSchema>;
 
 export async function createIdea(input: IdeaInput, ownerHash: string) {
-  await ensureDatabase();
-
   const db = getDatabase();
   const [created] = await db
     .insert(ideas)
@@ -42,8 +39,6 @@ export async function updateIdea(
   input: IdeaInput,
   ownerHash: string,
 ) {
-  await ensureDatabase();
-
   const row = await findIdeaRow(id);
 
   if (!row || row.hiddenAt) {
@@ -82,8 +77,6 @@ export async function updateIdea(
 }
 
 export async function deleteIdea(id: string, ownerHash: string) {
-  await ensureDatabase();
-
   const row = await findIdeaRow(id);
 
   if (!row || row.hiddenAt) {
@@ -105,8 +98,6 @@ export async function deleteIdea(id: string, ownerHash: string) {
 }
 
 export async function createComment(ideaId: string, input: CommentInput) {
-  await ensureDatabase();
-
   const db = getDatabase();
 
   return db.transaction(async (tx) => {

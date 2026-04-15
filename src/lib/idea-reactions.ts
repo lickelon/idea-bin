@@ -1,6 +1,5 @@
 import { and, eq, inArray, isNull, sql } from 'drizzle-orm';
 import { getDatabase } from '@/src/db/client';
-import { ensureDatabase } from '@/src/db/setup';
 import { ideas, reactions } from '@/src/db/schema';
 import {
   createViewerReactionState,
@@ -45,8 +44,6 @@ export async function toggleReaction(
   type: ReactionType,
   viewerHash: string,
 ) {
-  await ensureDatabase();
-
   const db = getDatabase();
 
   return db.transaction(async (tx) => {
