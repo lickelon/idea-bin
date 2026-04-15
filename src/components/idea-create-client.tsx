@@ -3,7 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
 import BackLink from '@/src/components/back-link';
-import { readNullableText } from '@/src/lib/form-data';
+import { readIdeaFormPayload } from '@/src/lib/idea-form';
 import type { ApiResponse, IdeaListItem } from '@/src/lib/types';
 
 export default function IdeaCreateClient() {
@@ -18,12 +18,7 @@ export default function IdeaCreateClient() {
 
     const form = event.currentTarget;
     const formData = new FormData(form);
-    const payload = {
-      title: String(formData.get('title') ?? '').trim(),
-      summary: readNullableText(formData, 'summary'),
-      details: readNullableText(formData, 'details'),
-      discardReason: readNullableText(formData, 'discardReason'),
-    };
+    const payload = readIdeaFormPayload(formData);
 
     try {
       const response = await fetch('/api/ideas', {

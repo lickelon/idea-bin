@@ -1,41 +1,17 @@
 'use client';
 
-import {
-  ArrowUpRight,
-  Eye,
-  Heart,
-  Inbox,
-  MessageCircle,
-  Plus,
-  Search,
-} from 'lucide-react';
+import { Plus, Search } from 'lucide-react';
 import Link from 'next/link';
-import {
-  startTransition,
-  useEffect,
-  useEffectEvent,
-  useRef,
-  useState,
-} from 'react';
-import MetricChip from '@/src/components/metric-chip';
+import { startTransition, useEffect, useEffectEvent, useRef, useState } from 'react';
+import IdeaCard from '@/src/components/idea-card';
 import ToastMessage from '@/src/components/toast-message';
-import { copyIdeaLink } from '@/src/lib/client-share';
-import { formatKoreanDateTime } from '@/src/lib/date-format';
-import type {
-  ApiResponse,
-  IdeaListItem,
-  ReactionMutation,
-  ReactionType,
-} from '@/src/lib/types';
+import useAutoDismissMessage from '@/src/hooks/use-auto-dismiss-message';
+import type { ApiResponse, IdeaListItem, ReactionMutation } from '@/src/lib/types';
 
 type HomeClientProps = {
   initialIdeas: IdeaListItem[];
   initialError: string | null;
 };
-
-function getIdeaPreview(idea: IdeaListItem) {
-  return idea.summary ?? idea.details ?? null;
-}
 
 const SEARCH_DEBOUNCE_MS = 250;
 
@@ -47,7 +23,7 @@ export default function HomeClient({
   const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(false);
   const [feedMessage, setFeedMessage] = useState<string | null>(initialError);
-  const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [toastMessage, setToastMessage] = useAutoDismissMessage();
   const skipFirstFetch = useRef(true);
 
   const loadIdeas = useEffectEvent(async (term: string) => {
@@ -87,20 +63,6 @@ export default function HomeClient({
       window.clearTimeout(timeoutId);
     };
   }, [query]);
-
-  useEffect(() => {
-    if (!toastMessage) {
-      return;
-    }
-
-    const timeoutId = window.setTimeout(() => {
-      setToastMessage(null);
-    }, 2200);
-
-    return () => {
-      window.clearTimeout(timeoutId);
-    };
-  }, [toastMessage]);
 
   function applyReactionMutation(mutation: ReactionMutation) {
     setIdeas((current) =>
@@ -180,125 +142,5 @@ export default function HomeClient({
       </section>
       <ToastMessage message={toastMessage} />
     </main>
-  );
-}
-
-function IdeaCard({
-  idea,
-  index,
-  total,
-  onReaction,
-  onToast,
-}: {
-  idea: IdeaListItem;
-  index: number;
-  total: number;
-  onReaction: (mutation: ReactionMutation) => void;
-  onToast: (message: string) => void;
-}) {
-  const [pendingType, setPendingType] = useState<ReactionType | null>(null);
-  const [message, setMessage] = useState<string | null>(null);
-  const preview = getIdeaPreview(idea);
-  const displayNumber = total - index;
-
-  async function handleReaction(type: ReactionType) {
-    setPendingType(type);
-    setMessage(null);
-
-    try {
-      const response = await fetch(`/api/ideas/${idea.id}/reactions`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ type }),
-      });
-      const payload = (await response.json()) as ApiResponse<ReactionMutation>;
-
-      if (!payload.ok) {
-        setMessage(payload.message);
-        return;
-      }
-
-      onReaction(payload.data);
-
-      if (type === 'pickup') {
-        try {
-          await copyIdeaLink(idea.id);
-          onToast('링크를 복사했습니다.');
-        } catch {
-          onToast('주워가기는 반영됐지만 링크를 복사하지 못했습니다.');
-        }
-      }
-    } catch {
-      setMessage('반응을 저장하지 못했습니다.');
-    } finally {
-      setPendingType(null);
-    }
-  }
-
-  return (
-    <article className="idea-card idea-row-card">
-      <div className="idea-row-main">
-        <div className="idea-row-meta">
-          <span className="idea-row-index">#{String(displayNumber).padStart(2, '0')}</span>
-          <span>{idea.authorLabel}</span>
-          <span>{formatKoreanDateTime(idea.createdAt)}</span>
-        </div>
-        <Link className="idea-row-link" href={`/ideas/${idea.id}`}>
-          <h3>{idea.title}</h3>
-          <ArrowUpRight aria-hidden="true" className="idea-row-link-icon" size={16} />
-        </Link>
-        {preview ? (
-          <p className="idea-row-preview clamp">{preview}</p>
-        ) : (
-          <p className="idea-row-subtle">한 줄 소개가 없습니다.</p>
-        )}
-      </div>
-      <div className="idea-row-side">
-        <div className="idea-row-stats">
-          <MetricChip
-            ariaLabel={`조회수 ${idea.viewCount}회`}
-            icon={Eye}
-            tooltip="조회수"
-            value={idea.viewCount}
-            variant="list"
-          />
-          <MetricChip
-            ariaLabel={`댓글 ${idea.commentCount}개`}
-            icon={MessageCircle}
-            tooltip="댓글"
-            value={idea.commentCount}
-            variant="list"
-          />
-          <MetricChip
-            active={idea.viewerReaction.like}
-            ariaLabel={idea.viewerReaction.like ? '좋아요 취소' : '좋아요'}
-            disabled={pendingType !== null}
-            fillWhenActive
-            icon={Heart}
-            onClick={() => void handleReaction('like')}
-            pressed={idea.viewerReaction.like}
-            tooltip="좋아요"
-            value={idea.likeCount}
-            variant="list"
-          />
-          <MetricChip
-            active={idea.viewerReaction.pickup}
-            ariaLabel={
-              idea.viewerReaction.pickup ? '주워가기 다시 복사' : '주워가기'
-            }
-            disabled={pendingType !== null}
-            icon={Inbox}
-            onClick={() => void handleReaction('pickup')}
-            pressed={idea.viewerReaction.pickup}
-            tooltip="주워가기"
-            value={idea.pickupCount}
-            variant="list"
-          />
-        </div>
-      </div>
-      {message ? <p className="status-text">{message}</p> : null}
-    </article>
   );
 }
