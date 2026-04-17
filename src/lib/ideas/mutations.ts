@@ -4,13 +4,9 @@ import { getDatabase } from '@/src/db/client';
 import { comments, ideas } from '@/src/db/schema';
 import { IDEA_EDIT_WINDOW_MS } from '@/src/lib/ideas/constants';
 import { getIdeaDetail, findIdeaRow } from '@/src/lib/ideas/queries';
-import {
-  createViewerReactionState,
-  serializeComment,
-  serializeIdea,
-} from '@/src/lib/ideas/serializers';
+import { serializeComment } from '@/src/lib/ideas/serializers';
 import { commentPayloadSchema, ideaPayloadSchema } from '@/src/lib/ideas/validation';
-import type { CommentMutation } from '@/src/lib/ideas/types';
+import type { CommentMutation, CreatedIdea } from '@/src/lib/ideas/types';
 
 type IdeaInput = z.infer<typeof ideaPayloadSchema>;
 type CommentInput = z.infer<typeof commentPayloadSchema>;
@@ -24,14 +20,14 @@ export async function createIdea(input: IdeaInput, ownerHash: string) {
       summary: input.summary,
       details: input.details,
       discardReason: input.discardReason,
-      displayName: null,
-      isAnonymous: true,
       ownerTokenHash: ownerHash,
       editableUntil: new Date(Date.now() + IDEA_EDIT_WINDOW_MS),
     })
     .returning();
 
-  return serializeIdea(created, ownerHash, createViewerReactionState());
+  return {
+    id: created.id,
+  } satisfies CreatedIdea;
 }
 
 export async function updateIdea(
@@ -61,8 +57,6 @@ export async function updateIdea(
       summary: input.summary,
       details: input.details,
       discardReason: input.discardReason,
-      displayName: null,
-      isAnonymous: true,
       updatedAt: new Date(),
     })
     .where(eq(ideas.id, id));
@@ -116,8 +110,6 @@ export async function createComment(ideaId: string, input: CommentInput) {
       .values({
         ideaId,
         body: input.body,
-        displayName: null,
-        isAnonymous: true,
       })
       .returning();
 

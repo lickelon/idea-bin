@@ -1,9 +1,8 @@
 import { comments, ideas } from '@/src/db/schema';
-import { ANONYMOUS_AUTHOR_LABEL } from '@/src/lib/ideas/constants';
 import type {
   CommentItem,
   IdeaDetail,
-  IdeaListItem,
+  IdeaFeedItem,
   ViewerReactionState,
 } from '@/src/lib/ideas/types';
 
@@ -27,26 +26,34 @@ function serializeIdeaMetrics(
   };
 }
 
-export function serializeIdea(
+export function serializeIdeaFeedItem(
+  row: IdeaRow,
+  viewerReaction: ViewerReactionState,
+): IdeaFeedItem {
+  return {
+    id: row.id,
+    title: row.title,
+    previewText: row.summary ?? row.details,
+    createdAt: row.createdAt.toISOString(),
+    ...serializeIdeaMetrics(row, viewerReaction),
+  };
+}
+
+export function serializeIdeaDetail(
   row: IdeaRow,
   viewerHash: string | null,
   viewerReaction: ViewerReactionState,
-): IdeaListItem {
-  const isOwner = Boolean(viewerHash && viewerHash === row.ownerTokenHash);
-  const canEdit = isOwner && row.editableUntil.getTime() > Date.now();
-
+): IdeaDetail {
   return {
     id: row.id,
     title: row.title,
     summary: row.summary,
     details: row.details,
     discardReason: row.discardReason,
-    authorLabel: ANONYMOUS_AUTHOR_LABEL,
     createdAt: row.createdAt.toISOString(),
-    updatedAt: row.updatedAt.toISOString(),
     editableUntil: row.editableUntil.toISOString(),
-    canEdit,
-    isOwner,
+    isOwner: Boolean(viewerHash && viewerHash === row.ownerTokenHash),
+    comments: [],
     ...serializeIdeaMetrics(row, viewerReaction),
   };
 }
@@ -55,7 +62,6 @@ export function serializeComment(row: CommentRow): CommentItem {
   return {
     id: row.id,
     body: row.body,
-    authorLabel: ANONYMOUS_AUTHOR_LABEL,
     createdAt: row.createdAt.toISOString(),
   };
 }

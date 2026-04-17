@@ -5,20 +5,17 @@ import Link from 'next/link';
 import { useState } from 'react';
 import IdeaMetrics from '@/src/components/idea-metrics';
 import useIdeaReaction from '@/src/hooks/use-idea-reaction';
-import type { IdeaListItem, ReactionMutation } from '@/src/lib/ideas/types';
+import { ANONYMOUS_AUTHOR_LABEL } from '@/src/lib/ideas/constants';
+import type { IdeaFeedItem, ReactionMutation } from '@/src/lib/ideas/types';
 import { formatKoreanDateTime } from '@/src/lib/web/date-format';
 
 type IdeaCardProps = {
-  idea: IdeaListItem;
+  idea: IdeaFeedItem;
   index: number;
   total: number;
   onReaction: (mutation: ReactionMutation) => void;
   onToast: (message: string) => void;
 };
-
-function getIdeaPreview(idea: IdeaListItem) {
-  return idea.summary ?? idea.details ?? null;
-}
 
 export default function IdeaCard({
   idea,
@@ -34,7 +31,6 @@ export default function IdeaCard({
     onError: setMessage,
     onToast,
   });
-  const preview = getIdeaPreview(idea);
   const displayNumber = total - index;
 
   return (
@@ -42,15 +38,15 @@ export default function IdeaCard({
       <div className="idea-row-main">
         <div className="idea-row-meta">
           <span className="idea-row-index">#{String(displayNumber).padStart(2, '0')}</span>
-          <span>{idea.authorLabel}</span>
+          <span>{ANONYMOUS_AUTHOR_LABEL}</span>
           <span>{formatKoreanDateTime(idea.createdAt)}</span>
         </div>
         <Link className="idea-row-link" href={`/ideas/${idea.id}`}>
           <h3>{idea.title}</h3>
           <ArrowUpRight aria-hidden="true" className="idea-row-link-icon" size={16} />
         </Link>
-        {preview ? (
-          <p className="idea-row-preview clamp">{preview}</p>
+        {idea.previewText ? (
+          <p className="idea-row-preview clamp">{idea.previewText}</p>
         ) : (
           <p className="idea-row-subtle">한 줄 소개가 없습니다.</p>
         )}

@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import HomeClient from '@/src/components/home-client';
-import type { IdeaListItem } from '@/src/lib/ideas/types';
 import { readClientTokenHash } from '@/src/lib/security/client-token';
 import { listIdeas } from '@/src/lib/ideas/service';
+import type { IdeaFeedItem } from '@/src/lib/ideas/types';
 import { getErrorMessage } from '@/src/lib/web/http';
 
 export const dynamic = 'force-dynamic';
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default async function HomePage() {
   const viewerHash = await readClientTokenHash();
-  let initialIdeas: IdeaListItem[] = [];
+  let initialIdeas: IdeaFeedItem[] = [];
   let initialError: string | null = null;
 
   try {

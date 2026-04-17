@@ -6,11 +6,11 @@ import { startTransition, useEffect, useEffectEvent, useRef, useState } from 're
 import IdeaCard from '@/src/components/idea-card';
 import ToastMessage from '@/src/components/toast-message';
 import useAutoDismissMessage from '@/src/hooks/use-auto-dismiss-message';
-import type { IdeaListItem, ReactionMutation } from '@/src/lib/ideas/types';
+import type { IdeaFeedItem, ReactionMutation } from '@/src/lib/ideas/types';
 import type { ApiResponse } from '@/src/lib/shared/types';
 
 type HomeClientProps = {
-  initialIdeas: IdeaListItem[];
+  initialIdeas: IdeaFeedItem[];
   initialError: string | null;
 };
 
@@ -33,7 +33,7 @@ export default function HomeClient({
 
     try {
       const response = await fetch(`/api/ideas?query=${encodeURIComponent(term)}`);
-      const payload = (await response.json()) as ApiResponse<IdeaListItem[]>;
+      const payload = (await response.json()) as ApiResponse<IdeaFeedItem[]>;
 
       if (!payload.ok) {
         setFeedMessage(payload.message);

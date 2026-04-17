@@ -5,9 +5,10 @@ import { getViewerReactionMap } from '@/src/lib/ideas/reactions';
 import {
   createViewerReactionState,
   serializeComment,
-  serializeIdea,
+  serializeIdeaDetail,
+  serializeIdeaFeedItem,
 } from '@/src/lib/ideas/serializers';
-import type { IdeaDetail } from '@/src/lib/ideas/types';
+import type { IdeaDetail, IdeaFeedItem } from '@/src/lib/ideas/types';
 
 export async function findIdeaRow(id: string) {
   const db = getDatabase();
@@ -32,7 +33,10 @@ export async function getIdeaMetadata(id: string) {
   return row ?? null;
 }
 
-export async function listIdeas(query: string, viewerHash: string | null) {
+export async function listIdeas(
+  query: string,
+  viewerHash: string | null,
+): Promise<IdeaFeedItem[]> {
   const db = getDatabase();
   const normalizedQuery = query.trim();
   const filters = [isNull(ideas.hiddenAt)];
@@ -63,9 +67,8 @@ export async function listIdeas(query: string, viewerHash: string | null) {
   );
 
   return rows.map((row) =>
-    serializeIdea(
+    serializeIdeaFeedItem(
       row,
-      viewerHash,
       viewerReactions.get(row.id) ?? createViewerReactionState(),
     ),
   );
@@ -91,7 +94,7 @@ export async function getIdeaDetail(id: string, viewerHash: string | null) {
     .orderBy(asc(comments.createdAt));
 
   return {
-    ...serializeIdea(
+    ...serializeIdeaDetail(
       row,
       viewerHash,
       viewerReactions.get(row.id) ?? createViewerReactionState(),

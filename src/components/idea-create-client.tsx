@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
 import BackLink from '@/src/components/back-link';
 import { readIdeaFormPayload } from '@/src/lib/ideas/form';
-import type { IdeaListItem } from '@/src/lib/ideas/types';
+import type { CreatedIdea } from '@/src/lib/ideas/types';
 import type { ApiResponse } from '@/src/lib/shared/types';
 
 export default function IdeaCreateClient() {
@@ -29,7 +29,7 @@ export default function IdeaCreateClient() {
         },
         body: JSON.stringify(payload),
       });
-      const result = (await response.json()) as ApiResponse<IdeaListItem>;
+      const result = (await response.json()) as ApiResponse<CreatedIdea>;
 
       if (!result.ok) {
         setSubmitMessage(result.message);

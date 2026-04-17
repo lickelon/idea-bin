@@ -2,6 +2,7 @@
 
 import BackLink from '@/src/components/back-link';
 import IdeaMetrics from '@/src/components/idea-metrics';
+import { ANONYMOUS_AUTHOR_LABEL } from '@/src/lib/ideas/constants';
 import type { IdeaDetail, ReactionType } from '@/src/lib/ideas/types';
 import { formatKoreanDateTime } from '@/src/lib/web/date-format';
 
@@ -29,7 +30,7 @@ export default function IdeaDetailHeader({
       <div className="detail-topbar">
         <BackLink />
         <div className="detail-top-meta">
-          <span>{idea.authorLabel}</span>
+          <span>{ANONYMOUS_AUTHOR_LABEL}</span>
           <span>{formatKoreanDateTime(idea.createdAt)}</span>
         </div>
       </div>

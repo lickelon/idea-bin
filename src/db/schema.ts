@@ -1,5 +1,4 @@
 import {
-  boolean,
   index,
   integer,
   pgEnum,
@@ -20,8 +19,6 @@ export const ideas = pgTable(
     summary: text('summary'),
     details: text('details'),
     discardReason: text('discard_reason'),
-    displayName: text('display_name'),
-    isAnonymous: boolean('is_anonymous').notNull().default(true),
     likeCount: integer('like_count').notNull().default(0),
     pickupCount: integer('pickup_count').notNull().default(0),
     commentCount: integer('comment_count').notNull().default(0),
@@ -82,8 +79,6 @@ export const comments = pgTable(
       onDelete: 'cascade',
     }),
     body: text('body').notNull(),
-    displayName: text('display_name'),
-    isAnonymous: boolean('is_anonymous').notNull().default(true),
     hiddenAt: timestamp('hidden_at', {
       withTimezone: true,
       mode: 'date',

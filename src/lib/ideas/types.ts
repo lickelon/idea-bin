@@ -5,18 +5,7 @@ export type ViewerReactionState = {
   pickup: boolean;
 };
 
-export type IdeaListItem = {
-  id: string;
-  title: string;
-  summary: string | null;
-  details: string | null;
-  discardReason: string | null;
-  authorLabel: string;
-  createdAt: string;
-  updatedAt: string;
-  editableUntil: string;
-  canEdit: boolean;
-  isOwner: boolean;
+export type IdeaMetrics = {
   likeCount: number;
   pickupCount: number;
   commentCount: number;
@@ -24,15 +13,33 @@ export type IdeaListItem = {
   viewerReaction: ViewerReactionState;
 };
 
+export type IdeaFeedItem = IdeaMetrics & {
+  id: string;
+  title: string;
+  previewText: string | null;
+  createdAt: string;
+};
+
 export type CommentItem = {
   id: string;
-  authorLabel: string;
   body: string;
   createdAt: string;
 };
 
-export type IdeaDetail = IdeaListItem & {
+export type IdeaDetail = IdeaMetrics & {
+  id: string;
+  title: string;
+  summary: string | null;
+  details: string | null;
+  discardReason: string | null;
+  createdAt: string;
+  editableUntil: string;
+  isOwner: boolean;
   comments: CommentItem[];
+};
+
+export type CreatedIdea = {
+  id: string;
 };
 
 export type ReactionMutation = {

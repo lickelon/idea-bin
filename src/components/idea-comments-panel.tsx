@@ -1,4 +1,5 @@
 import type { FormEventHandler } from 'react';
+import { ANONYMOUS_AUTHOR_LABEL } from '@/src/lib/ideas/constants';
 import type { CommentItem } from '@/src/lib/ideas/types';
 import { formatKoreanDateTime } from '@/src/lib/web/date-format';
 
@@ -48,7 +49,7 @@ export default function IdeaCommentsPanel({
           comments.map((comment) => (
             <article key={comment.id} className="comment-card">
               <div className="card-meta">
-                <span>{comment.authorLabel}</span>
+                <span>{ANONYMOUS_AUTHOR_LABEL}</span>
                 <span>{formatKoreanDateTime(comment.createdAt)}</span>
               </div>
               <p>{comment.body}</p>
