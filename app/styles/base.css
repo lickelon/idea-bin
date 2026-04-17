@@ -82,6 +82,36 @@ textarea {
   padding: 1.25rem 0 3rem;
 }
 
+.site-footer {
+  width: min(1200px, calc(100vw - 2rem));
+  margin: 0 auto 1.5rem;
+}
+
+.site-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+  padding: 0.1rem 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.site-footer-name {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.site-footer-link {
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+
+.site-footer-link:hover {
+  color: var(--text);
+}
+
 .app-header,
 .panel {
   background: var(--panel);
