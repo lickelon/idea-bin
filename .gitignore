@@ -9,6 +9,7 @@ node_modules
 next-env.d.ts
 tsconfig.tsbuildinfo
 dist
+tmp/
 coverage
 *.log
 certbot/
