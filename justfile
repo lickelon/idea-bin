@@ -12,6 +12,8 @@ env-check:
   @grep -Eq '^POSTGRES_USER=.+' .env.local || (echo "POSTGRES_USER를 .env.local에 설정해 주세요."; exit 1)
   @grep -Eq '^POSTGRES_PASSWORD=.+' .env.local || (echo "POSTGRES_PASSWORD를 .env.local에 설정해 주세요."; exit 1)
   @grep -Eq '^DATABASE_URL=postgresql://.+' .env.local || (echo "DATABASE_URL을 .env.local에 설정해 주세요."; exit 1)
+  @grep -Eq '^DOMAIN=.+' .env.local || (echo "DOMAIN을 .env.local에 설정해 주세요."; exit 1)
+  @grep -Eq '^LETSENCRYPT_EMAIL=.+' .env.local || (echo "LETSENCRYPT_EMAIL을 .env.local에 설정해 주세요."; exit 1)
   @! grep -q '<user>' .env.local || (echo "DATABASE_URL의 <user> 값을 실제 값으로 바꿔 주세요."; exit 1)
   @! grep -q '<password>' .env.local || (echo "DATABASE_URL의 <password> 값을 실제 값으로 바꿔 주세요."; exit 1)
 
@@ -43,8 +45,24 @@ dev: env-check
 prod-build: env-check
   docker compose --env-file .env.local build app
 
+prod-db-push: env-check
+  docker compose --env-file .env.local up -d postgres
+  docker compose --env-file .env.local run --rm migrator pnpm db:push
+
+deploy: env-check
+  just prod-build
+  just prod-db-push
+  just prod-up
+
 prod-up: env-check
+  ./scripts/prepare-ssl.sh
   docker compose --env-file .env.local up -d --build
+
+prod-https-init: env-check
+  ./scripts/init-letsencrypt.sh
+
+prod-cert-renew: env-check
+  ./scripts/renew-letsencrypt.sh
 
 prod-down: env-check
   docker compose --env-file .env.local down
