@@ -1,6 +1,7 @@
 .git
 .gitignore
 .env*.local
+certbot
 node_modules
 .next
 README.md
