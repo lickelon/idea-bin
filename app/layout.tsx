@@ -1,8 +1,13 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import { getDefaultDescription, getSiteUrl } from '@/src/lib/web/site-metadata';
+import {
+  getDefaultCopy,
+  getDefaultDescription,
+  getSiteUrl,
+} from '@/src/lib/web/site-metadata';
 import './globals.css';
 
+const copy = getDefaultCopy();
 const description = getDefaultDescription();
 
 export const metadata: Metadata = {
@@ -16,7 +21,7 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   openGraph: {
-    title: 'Idea Bin',
+    title: copy,
     description,
     siteName: 'Idea Bin',
     locale: 'ko_KR',
@@ -27,13 +32,13 @@ export const metadata: Metadata = {
         url: '/opengraph-image',
         width: 1200,
         height: 630,
-        alt: 'Idea Bin',
+        alt: copy,
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Idea Bin',
+    title: copy,
     description,
     images: ['/opengraph-image'],
   },

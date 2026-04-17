@@ -1,5 +1,6 @@
 const DEFAULT_SITE_URL = 'http://localhost:3000';
-const DEFAULT_DESCRIPTION = '버린 아이디어가 다른 사람의 출발점이 되는 익명 공개 피드';
+const DEFAULT_COPY = 'Idea Bin - 버려진 아이디어가 다시 태어나는 곳';
+const DEFAULT_DESCRIPTION = '버려진 아이디어가 다시 태어나는 곳';
 
 type IdeaMetadataSource = {
   summary: string | null;
@@ -39,6 +40,10 @@ export function getSiteUrl() {
 
 export function getDefaultDescription() {
   return DEFAULT_DESCRIPTION;
+}
+
+export function getDefaultCopy() {
+  return DEFAULT_COPY;
 }
 
 export function getIdeaDescription(source: IdeaMetadataSource) {

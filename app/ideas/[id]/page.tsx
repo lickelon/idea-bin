@@ -6,6 +6,7 @@ import type { IdeaDetail } from '@/src/lib/ideas/types';
 import { ideaIdParamSchema } from '@/src/lib/ideas/validation';
 import { readClientTokenHash } from '@/src/lib/security/client-token';
 import { getErrorMessage } from '@/src/lib/web/http';
+import { getOpenGraphAlt } from '@/src/lib/web/opengraph';
 import {
   getDefaultDescription,
   getIdeaDescription,
@@ -54,10 +55,10 @@ export async function generateMetadata({
         url: `/ideas/${id}`,
         images: [
           {
-            url: '/opengraph-image',
+            url: `/ideas/${id}/opengraph-image`,
             width: 1200,
             height: 630,
-            alt: 'Idea Bin',
+            alt: getOpenGraphAlt(idea.title),
           },
         ],
       },
@@ -65,7 +66,7 @@ export async function generateMetadata({
         card: 'summary_large_image',
         title: idea.title,
         description,
-        images: ['/opengraph-image'],
+        images: [`/ideas/${id}/opengraph-image`],
       },
     };
   } catch {
