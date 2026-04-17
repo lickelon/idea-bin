@@ -3,8 +3,9 @@
 import { useRouter } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
 import BackLink from '@/src/components/back-link';
-import { readIdeaFormPayload } from '@/src/lib/idea-form';
-import type { ApiResponse, IdeaListItem } from '@/src/lib/types';
+import { readIdeaFormPayload } from '@/src/lib/ideas/form';
+import type { IdeaListItem } from '@/src/lib/ideas/types';
+import type { ApiResponse } from '@/src/lib/shared/types';
 
 export default function IdeaCreateClient() {
   const router = useRouter();

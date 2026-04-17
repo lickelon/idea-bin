@@ -1,12 +1,12 @@
 import type { NextRequest } from 'next/server';
-import { getRouteClientContext } from '@/src/lib/client-token';
-import { getErrorMessage, getErrorStatus, ok, fail } from '@/src/lib/http';
-import { toggleReaction } from '@/src/lib/idea-service';
+import { toggleReaction } from '@/src/lib/ideas/service';
+import { ideaIdParamSchema, reactionPayloadSchema } from '@/src/lib/ideas/validation';
+import { getRouteClientContext } from '@/src/lib/security/client-token';
 import {
   enforceReactionRateLimit,
   failRateLimit,
-} from '@/src/lib/rate-limit';
-import { ideaIdParamSchema, reactionPayloadSchema } from '@/src/lib/validation';
+} from '@/src/lib/security/rate-limit';
+import { getErrorMessage, getErrorStatus, ok, fail } from '@/src/lib/web/http';
 
 export const dynamic = 'force-dynamic';
 

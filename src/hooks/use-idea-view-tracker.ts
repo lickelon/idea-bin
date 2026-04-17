@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useEffectEvent } from 'react';
-import type { ApiResponse } from '@/src/lib/types';
+import type { ApiResponse } from '@/src/lib/shared/types';
 
 export default function useIdeaViewTracker(
   ideaId: string,

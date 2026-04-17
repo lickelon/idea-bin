@@ -1,6 +1,6 @@
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
-import type { ApiResponse } from '@/src/lib/types';
+import type { ApiResponse } from '@/src/lib/shared/types';
 
 type RateLimitPolicy = {
   bucket: string;

@@ -3,8 +3,12 @@ import { getDatabase } from '@/src/db/client';
 import { ideas, reactions } from '@/src/db/schema';
 import {
   createViewerReactionState,
-} from '@/src/lib/idea-serializers';
-import type { ReactionMutation, ReactionType, ViewerReactionState } from '@/src/lib/types';
+} from '@/src/lib/ideas/serializers';
+import type {
+  ReactionMutation,
+  ReactionType,
+  ViewerReactionState,
+} from '@/src/lib/ideas/types';
 
 export async function getViewerReactionMap(
   ideaIds: string[],

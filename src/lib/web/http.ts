@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { ZodError } from 'zod';
-import type { ApiResponse } from '@/src/lib/types';
+import type { ApiResponse } from '@/src/lib/shared/types';
 
 export function ok<T>(data: T, init?: ResponseInit) {
   return NextResponse.json({ ok: true, data } satisfies ApiResponse<T>, init);

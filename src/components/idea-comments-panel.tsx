@@ -1,6 +1,6 @@
 import type { FormEventHandler } from 'react';
-import { formatKoreanDateTime } from '@/src/lib/date-format';
-import type { CommentItem } from '@/src/lib/types';
+import type { CommentItem } from '@/src/lib/ideas/types';
+import { formatKoreanDateTime } from '@/src/lib/web/date-format';
 
 type IdeaCommentsPanelProps = {
   commentCount: number;

@@ -1,16 +1,30 @@
 import { comments, ideas } from '@/src/db/schema';
-import { ANONYMOUS_AUTHOR_LABEL } from '@/src/lib/idea-constants';
+import { ANONYMOUS_AUTHOR_LABEL } from '@/src/lib/ideas/constants';
 import type {
   CommentItem,
+  IdeaDetail,
   IdeaListItem,
   ViewerReactionState,
-} from '@/src/lib/types';
+} from '@/src/lib/ideas/types';
 
 export type IdeaRow = typeof ideas.$inferSelect;
 export type CommentRow = typeof comments.$inferSelect;
 
 export function createViewerReactionState(): ViewerReactionState {
   return { like: false, pickup: false };
+}
+
+function serializeIdeaMetrics(
+  row: Pick<IdeaRow, 'likeCount' | 'pickupCount' | 'commentCount' | 'viewCount'>,
+  viewerReaction: ViewerReactionState,
+) {
+  return {
+    likeCount: row.likeCount,
+    pickupCount: row.pickupCount,
+    commentCount: row.commentCount,
+    viewCount: row.viewCount,
+    viewerReaction,
+  };
 }
 
 export function serializeIdea(
@@ -33,11 +47,7 @@ export function serializeIdea(
     editableUntil: row.editableUntil.toISOString(),
     canEdit,
     isOwner,
-    likeCount: row.likeCount,
-    pickupCount: row.pickupCount,
-    commentCount: row.commentCount,
-    viewCount: row.viewCount,
-    viewerReaction,
+    ...serializeIdeaMetrics(row, viewerReaction),
   };
 }
 

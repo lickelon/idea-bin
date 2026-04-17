@@ -5,8 +5,8 @@ import Link from 'next/link';
 import { useState } from 'react';
 import IdeaMetrics from '@/src/components/idea-metrics';
 import useIdeaReaction from '@/src/hooks/use-idea-reaction';
-import { formatKoreanDateTime } from '@/src/lib/date-format';
-import type { IdeaListItem, ReactionMutation } from '@/src/lib/types';
+import type { IdeaListItem, ReactionMutation } from '@/src/lib/ideas/types';
+import { formatKoreanDateTime } from '@/src/lib/web/date-format';
 
 type IdeaCardProps = {
   idea: IdeaListItem;

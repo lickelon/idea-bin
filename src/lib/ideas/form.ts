@@ -1,4 +1,4 @@
-import { readNullableText } from '@/src/lib/form-data';
+import { readNullableText } from '@/src/lib/web/form-data';
 
 export function readIdeaFormPayload(formData: FormData) {
   return {

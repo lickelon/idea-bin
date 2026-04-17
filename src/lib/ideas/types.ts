@@ -47,13 +47,3 @@ export type CommentMutation = {
   comment: CommentItem;
   commentCount: number;
 };
-
-export type ApiResponse<T> =
-  | {
-      ok: true;
-      data: T;
-    }
-  | {
-      ok: false;
-      message: string;
-    };

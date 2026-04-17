@@ -6,7 +6,8 @@ import { startTransition, useEffect, useEffectEvent, useRef, useState } from 're
 import IdeaCard from '@/src/components/idea-card';
 import ToastMessage from '@/src/components/toast-message';
 import useAutoDismissMessage from '@/src/hooks/use-auto-dismiss-message';
-import type { ApiResponse, IdeaListItem, ReactionMutation } from '@/src/lib/types';
+import type { IdeaListItem, ReactionMutation } from '@/src/lib/ideas/types';
+import type { ApiResponse } from '@/src/lib/shared/types';
 
 type HomeClientProps = {
   initialIdeas: IdeaListItem[];

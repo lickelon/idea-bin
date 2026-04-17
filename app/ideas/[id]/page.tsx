@@ -1,12 +1,15 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import IdeaDetailClient from '@/src/components/idea-detail-client';
-import { readClientTokenHash } from '@/src/lib/client-token';
-import { getErrorMessage } from '@/src/lib/http';
-import { getIdeaDetail, getIdeaMetadata } from '@/src/lib/idea-service';
-import { getDefaultDescription, getIdeaDescription } from '@/src/lib/site-metadata';
-import type { IdeaDetail } from '@/src/lib/types';
-import { ideaIdParamSchema } from '@/src/lib/validation';
+import { getIdeaDetail, getIdeaMetadata } from '@/src/lib/ideas/service';
+import type { IdeaDetail } from '@/src/lib/ideas/types';
+import { ideaIdParamSchema } from '@/src/lib/ideas/validation';
+import { readClientTokenHash } from '@/src/lib/security/client-token';
+import { getErrorMessage } from '@/src/lib/web/http';
+import {
+  getDefaultDescription,
+  getIdeaDescription,
+} from '@/src/lib/web/site-metadata';
 
 export const dynamic = 'force-dynamic';
 

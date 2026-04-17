@@ -1,7 +1,7 @@
 import type { NextRequest } from 'next/server';
-import { getErrorMessage, getErrorStatus, fail, ok } from '@/src/lib/http';
-import { incrementIdeaView } from '@/src/lib/idea-service';
-import { ideaIdParamSchema } from '@/src/lib/validation';
+import { incrementIdeaView } from '@/src/lib/ideas/service';
+import { ideaIdParamSchema } from '@/src/lib/ideas/validation';
+import { getErrorMessage, getErrorStatus, fail, ok } from '@/src/lib/web/http';
 
 export const dynamic = 'force-dynamic';
 

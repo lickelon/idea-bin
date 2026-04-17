@@ -2,15 +2,15 @@ import { and, eq, isNull, sql } from 'drizzle-orm';
 import type { z } from 'zod';
 import { getDatabase } from '@/src/db/client';
 import { comments, ideas } from '@/src/db/schema';
-import { IDEA_EDIT_WINDOW_MS } from '@/src/lib/idea-constants';
-import { getIdeaDetail, findIdeaRow } from '@/src/lib/idea-queries';
+import { IDEA_EDIT_WINDOW_MS } from '@/src/lib/ideas/constants';
+import { getIdeaDetail, findIdeaRow } from '@/src/lib/ideas/queries';
 import {
   createViewerReactionState,
   serializeComment,
   serializeIdea,
-} from '@/src/lib/idea-serializers';
-import { commentPayloadSchema, ideaPayloadSchema } from '@/src/lib/validation';
-import type { CommentMutation } from '@/src/lib/types';
+} from '@/src/lib/ideas/serializers';
+import { commentPayloadSchema, ideaPayloadSchema } from '@/src/lib/ideas/validation';
+import type { CommentMutation } from '@/src/lib/ideas/types';
 
 type IdeaInput = z.infer<typeof ideaPayloadSchema>;
 type CommentInput = z.infer<typeof commentPayloadSchema>;

@@ -1,5 +1,5 @@
 import type { FormEventHandler } from 'react';
-import type { IdeaDetail } from '@/src/lib/types';
+import type { IdeaDetail } from '@/src/lib/ideas/types';
 
 type IdeaEditFormProps = {
   idea: IdeaDetail;

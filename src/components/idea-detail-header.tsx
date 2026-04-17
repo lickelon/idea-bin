@@ -2,8 +2,8 @@
 
 import BackLink from '@/src/components/back-link';
 import IdeaMetrics from '@/src/components/idea-metrics';
-import { formatKoreanDateTime } from '@/src/lib/date-format';
-import type { IdeaDetail, ReactionType } from '@/src/lib/types';
+import type { IdeaDetail, ReactionType } from '@/src/lib/ideas/types';
+import { formatKoreanDateTime } from '@/src/lib/web/date-format';
 
 type IdeaDetailHeaderProps = {
   canManage: boolean;

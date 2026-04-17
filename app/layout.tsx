@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import { getDefaultDescription, getSiteUrl } from '@/src/lib/site-metadata';
+import { getDefaultDescription, getSiteUrl } from '@/src/lib/web/site-metadata';
 import './globals.css';
 
 const description = getDefaultDescription();

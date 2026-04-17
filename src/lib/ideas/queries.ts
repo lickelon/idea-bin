@@ -1,13 +1,13 @@
 import { and, asc, desc, eq, ilike, isNull, or, sql } from 'drizzle-orm';
 import { getDatabase } from '@/src/db/client';
 import { comments, ideas } from '@/src/db/schema';
-import { getViewerReactionMap } from '@/src/lib/idea-reactions';
+import { getViewerReactionMap } from '@/src/lib/ideas/reactions';
 import {
   createViewerReactionState,
   serializeComment,
   serializeIdea,
-} from '@/src/lib/idea-serializers';
-import type { IdeaDetail } from '@/src/lib/types';
+} from '@/src/lib/ideas/serializers';
+import type { IdeaDetail } from '@/src/lib/ideas/types';
 
 export async function findIdeaRow(id: string) {
   const db = getDatabase();

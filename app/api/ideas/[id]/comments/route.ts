@@ -1,12 +1,12 @@
 import type { NextRequest } from 'next/server';
-import { getRouteClientContext } from '@/src/lib/client-token';
-import { createComment } from '@/src/lib/idea-service';
-import { getErrorMessage, getErrorStatus, ok, fail } from '@/src/lib/http';
+import { createComment } from '@/src/lib/ideas/service';
+import { commentPayloadSchema, ideaIdParamSchema } from '@/src/lib/ideas/validation';
+import { getRouteClientContext } from '@/src/lib/security/client-token';
 import {
   enforceCreateCommentRateLimit,
   failRateLimit,
-} from '@/src/lib/rate-limit';
-import { commentPayloadSchema, ideaIdParamSchema } from '@/src/lib/validation';
+} from '@/src/lib/security/rate-limit';
+import { getErrorMessage, getErrorStatus, ok, fail } from '@/src/lib/web/http';
 
 export const dynamic = 'force-dynamic';
 

@@ -1,12 +1,12 @@
 'use client';
 
 import { useState } from 'react';
-import { copyIdeaLink } from '@/src/lib/client-share';
+import { copyIdeaLink } from '@/src/lib/web/client-share';
 import type {
-  ApiResponse,
   ReactionMutation,
   ReactionType,
-} from '@/src/lib/types';
+} from '@/src/lib/ideas/types';
+import type { ApiResponse } from '@/src/lib/shared/types';
 
 type UseIdeaReactionOptions = {
   ideaId: string;

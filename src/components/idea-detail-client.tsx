@@ -11,12 +11,12 @@ import useAutoDismissMessage from '@/src/hooks/use-auto-dismiss-message';
 import useEditExpiration from '@/src/hooks/use-edit-expiration';
 import useIdeaReaction from '@/src/hooks/use-idea-reaction';
 import useIdeaViewTracker from '@/src/hooks/use-idea-view-tracker';
-import { readCommentFormPayload, readIdeaFormPayload } from '@/src/lib/idea-form';
+import { readCommentFormPayload, readIdeaFormPayload } from '@/src/lib/ideas/form';
 import type {
-  ApiResponse,
   CommentMutation,
   IdeaDetail,
-} from '@/src/lib/types';
+} from '@/src/lib/ideas/types';
+import type { ApiResponse } from '@/src/lib/shared/types';
 
 type IdeaDetailClientProps = {
   initialIdea: IdeaDetail;

@@ -2,7 +2,7 @@
 
 import { Eye, Heart, Inbox, MessageCircle } from 'lucide-react';
 import MetricChip from '@/src/components/metric-chip';
-import type { IdeaListItem, ReactionType } from '@/src/lib/types';
+import type { IdeaListItem, ReactionType } from '@/src/lib/ideas/types';
 
 type IdeaMetricsProps = {
   className: string;
